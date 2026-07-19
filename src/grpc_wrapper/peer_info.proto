@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package peer;
+
+message PeerInfo {
+    int32 lid = 1;
+    int32 qpn = 2;
+    int32 psn = 3;
+    int64 bufsize = 4;
+    string gid = 5;   // bytes → string
+}
+
+message PeerRequest {   
+}
+
+message StateRequest {
+    int32 param = 1;
+}
+
+message StateResponse {
+    int32 state = 1;
+}
+
+message TriggerRequest {
+    int32 action = 1;
+    int32 arg = 2;
+}
+
+message TriggerResponse {
+    int32 state = 1;
+}
+
+service PeerService {
+    rpc ExchangePeerInfo (PeerInfo) returns (PeerInfo);
+    rpc ExchangeState (StateRequest) returns (StateResponse);
+    rpc Trigger (TriggerRequest) returns (TriggerResponse);
+}

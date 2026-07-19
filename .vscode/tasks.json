@@ -1,0 +1,90 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+        "label": "sync sysroot from target",
+        "type": "shell",
+        "command": "rsync -avz -e 'ssh -F ${workspaceFolder}/.vscode/ssh_config' project-target:/usr/include/ ${workspaceFolder}/.sysroot/usr/include/ && rsync -avz -e 'ssh -F ${workspaceFolder}/.vscode/ssh_config' project-target:/usr/local/include/ ${workspaceFolder}/.sysroot/usr/local/include/ && rsync -avz -e 'ssh -F ${workspaceFolder}/.vscode/ssh_config' project-target:/usr/local/cuda/include/ ${workspaceFolder}/.sysroot/usr/local/cuda/include/ ",
+        "presentation": {
+            "reveal": "always",
+            "panel": "shared"
+        },
+        "problemMatcher": []
+    },
+    {
+        "label": "rsync to target",
+        "type": "shell",
+        "command": "rsync -avz -e 'ssh -F ${workspaceFolder}/.vscode/ssh_config' --exclude='.vscode' --exclude='.git' --exclude='.sysroot' --exclude='*.o' --exclude='build' ${workspaceFolder}/ project-target:~/projects/${config:remoteProject.projectName}/",
+        "presentation": {
+            "reveal": "always",
+            "panel": "shared"
+        }
+    },
+    {
+        "label": "make on target",
+        "type": "shell",
+        "command": "ssh -F ${workspaceFolder}/.vscode/ssh_config project-target 'mkdir -p ~/projects/${config:remoteProject.projectName}/build; cd ~/projects/${config:remoteProject.projectName} && make build'",
+        "dependsOn": "rsync to target",
+        "group": {
+            "kind": "build",
+            "isDefault": true
+        },
+        "presentation": {
+            "reveal": "always",
+            "panel": "shared"
+        },
+        "problemMatcher": "$gcc"
+    },
+    {
+        "label": "copy binary from target",
+        "type": "shell",
+        "command": "rsync -avz -e 'ssh -F ${workspaceFolder}/.vscode/ssh_config' -r project-target:~/projects/${config:remoteProject.projectName}/build/* ${workspaceFolder}/build/",
+        "dependsOn": "make on target",
+        "presentation": {
+            "reveal": "always",
+            "panel": "shared"
+        }
+    },
+    {
+        "label": "start gdbserver",
+        "type": "shell",
+        "command": "ssh -F ${workspaceFolder}/.vscode/ssh_config project-target 'cd ~/projects/${config:remoteProject.projectName}/build && sudo -n gdbserver :${config:remoteProject.targetDebuggerPort} ./${config:remoteProject.binaryName} ${config:remoteProject.args}'",
+        "dependsOn": "copy binary from target",
+        "presentation": {
+            "reveal": "always",
+            "panel": "shared"
+        },
+        "isBackground": true,
+        "problemMatcher": {
+            "pattern": {
+                "regexp": ".",
+                "file": 1,
+                "location": 2,
+                "message": 3
+            },
+            "background": {
+                "activeOnStart": true,
+                "beginsPattern": ".",
+                "endsPattern": "Listening on port \\d+"
+            }
+        }
+    },
+    {
+        "label": "attach gdbserver to running process",
+        "type": "shell",
+        "command": "ssh -F ${workspaceFolder}/.vscode/ssh_config project-target 'cd ~/projects/${config:remoteProject.projectName}/build && sudo -n gdbserver --attach :${config:remoteProject.targetDebuggerPort} $(pidof ${config:remoteProject.binaryName})'",
+        "isBackground": true,
+        "problemMatcher": {
+            "pattern": {
+                "regexp": "^NOMATCH$",
+                "message": 1
+            },
+            "background": {
+                "activeOnStart": true,
+                "beginsPattern": "Attached; pid =",
+                "endsPattern": "Listening on port"
+            }
+        }
+    }
+]
+}

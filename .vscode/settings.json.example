@@ -1,0 +1,8 @@
+{
+    "remoteProject.targetIp": "",
+    "remoteProject.targetDebuggerPort": 2345,
+    "remoteProject.targetUser": "",
+    "remoteProject.projectName": "${workspaceFolderBasename}",
+    "remoteProject.binaryName": "",
+    "remoteProject.args": ""
+}

@@ -1,0 +1,5 @@
+Host project-target
+    HostName 192.168.2.142
+    User two
+    IdentityFile ~/.ssh/id_rsa
+    ServerAliveInterval 60
