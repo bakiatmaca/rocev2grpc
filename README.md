@@ -6,9 +6,9 @@ A proof of concept that transfers a GGUF model from one node to another over RoC
 
 ## Blog posts
 
-- RoCE: CPU Bypass Networking - RDMA #1 [English](https://medium.com/@bakituranatmaca/roce-cpu-bypass-networking-rdma-1-9a4d8787cc09), [Türkçe](https://bakiatmaca.com/roce-cpu-bypass-networking-rdma-1-0d0d0403599e)
+- RoCE: CPU Bypass Networking - RDMA #1 English, [Türkçe](https://bakiatmaca.com/roce-cpu-bypass-networking-rdma-1-0d0d0403599e)
 
-- Remote LLM Loading over RoCE: A Look at AI Infrastructure Through a PoC — RDMA #2 [English](https://medium.com/@bakituranatmaca/remote-llm-loading-over-roce-a-look-at-ai-infrastructure-through-a-poc-rdma-2-0dbaec34d3db), [Türkçe](https://bakiatmaca.com/roce-ile-remote-llm-model-yukleme-ai-infra-rdma-2-53d07d2c27dd)
+- Remote LLM Loading over RoCE: A Look at AI Infrastructure Through a PoC — RDMA #2 English, [Türkçe](https://bakiatmaca.com/roce-ile-remote-llm-model-yukleme-ai-infra-rdma-2-53d07d2c27dd)
 
 ## How it works
 
